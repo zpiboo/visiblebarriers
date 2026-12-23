@@ -13,7 +13,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 
@@ -49,12 +48,12 @@ public class VisibleBarriers implements ClientModInitializer {
     }
 
     public static float getZoomModifier() {
-        return (float) Mth.clamp(4f / Math.pow(VisibleConfig.zoomScroll, 2), 0.001f, 1);
+        return (float) Math.clamp(4f / Math.pow(VisibleConfig.zoomScroll, 2), 0.001f, 1);
     }
 
     public static void modifyZoomModifier(float amount) {
         VisibleConfig.zoomScroll -= amount;
-        VisibleConfig.zoomScroll = Mth.clamp(VisibleConfig.zoomScroll, 0.01f, 1000);
+        VisibleConfig.zoomScroll = Math.clamp(VisibleConfig.zoomScroll, 0.01f, 1000);
         sendFeedback("visiblebarriers.feedback.zoom", "%.0f".formatted(10000f / (getZoomModifier() * 100)));
     }
 }

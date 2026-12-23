@@ -32,11 +32,11 @@ public class PatreonButton extends ButtonEntry {
     }
 
     @Override
-    public void extractContent(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+    public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
         int y = this.getY();
         if (title == null) return;
         title.setY(y + 5);
-        title.extractRenderState(context, mouseX, mouseY, tickDelta);
+        title.extractRenderState(context);
     }
 
     @Override

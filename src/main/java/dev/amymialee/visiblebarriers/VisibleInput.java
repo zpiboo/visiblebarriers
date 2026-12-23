@@ -93,7 +93,7 @@ public class VisibleInput {
                                 VisibleBarriers.sendFeedback("visiblebarriers.command.time.midnight");
                                 return 0;
                             }))
-                            .then(ClientCommands.argument("time", TimeArgument.time()).executes(context -> {
+                            .then(ClientCommands.argument("time", TimeArgument.time(0)).executes(context -> {
                                 var time = IntegerArgumentType.getInteger(context, "time");
                                 VisibleConfig.forcedTimeEnabled = true;
                                 VisibleConfig.forcedTime = time;
@@ -114,7 +114,7 @@ public class VisibleInput {
                         return 0;
                     }))
                     .then(ClientCommands.literal("set")
-                            .then(ClientCommands.argument("time", TimeArgument.time()).executes(context -> {
+                            .then(ClientCommands.argument("time", TimeArgument.time(0)).executes(context -> {
                                 var time = IntegerArgumentType.getInteger(context, "time");
                                 VisibleConfig.forcedGameTimeEnabled = true;
                                 VisibleConfig.forcedGameTime = time;

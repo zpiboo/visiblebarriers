@@ -143,11 +143,6 @@ public record TransparentQuadEmitter(QuadEmitter emitter, float transparency) im
     }
 
     @Override
-    public void buffer(int i, @NonNull VertexConsumer vertexConsumer) {
-        this.emitter.buffer(i, vertexConsumer);
-    }
-
-    @Override
     public void buffer(int i, PoseStack.@NonNull Pose pose, @NonNull VertexConsumer vertexConsumer) {
         this.emitter.buffer(i, pose, vertexConsumer);
     }
